@@ -70,6 +70,16 @@ td input,td select{width:100%;padding:6px 8px;border:1px solid #E2E8F0;border-ra
   .row { flex-wrap: wrap; }
 }
 a.nav{text-decoration:none;}
+.greet-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.biz-edit-btn{background:none;border:1px solid transparent;border-radius:6px;cursor:pointer;font-size:12px;padding:2px 6px;opacity:.45;line-height:1;}
+.biz-edit-btn:hover{opacity:1;border-color:#CBD5E1;background:#fff;}
+.biz-edit-form{display:none;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.biz-edit-form input{padding:7px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;width:240px;max-width:100%;}
+.biz-edit-form input:focus{outline:none;border-color:#2563EB;}
+.biz-save{background:#2563EB;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;}
+.biz-save:disabled{opacity:.6;cursor:not-allowed;}
+.biz-cancel{background:none;border:1px solid #CBD5E1;color:#475569;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;}
+.biz-msg{font-size:12px;}
 </style>
 </head>
 <body>
@@ -89,7 +99,16 @@ a.nav{text-decoration:none;}
 </div>
 
 <div class="main">
-  <div id="greeting" style="font-size:15px;color:#475569;margin-bottom:5px;font-weight:600;"></div>
+  <div class="greet-row" id="greetRow">
+    <div id="greeting" style="font-size:15px;color:#475569;font-weight:600;"></div>
+    <button type="button" class="biz-edit-btn" id="bizEditBtn" onclick="startBizEdit()">✏️</button>
+  </div>
+  <div class="biz-edit-form" id="bizEditForm">
+    <input id="bizNameInput" maxlength="60" autocomplete="organization" />
+    <button type="button" class="biz-save" id="bizSaveBtn" onclick="saveBizName()"></button>
+    <button type="button" class="biz-cancel" id="bizCancelBtn" onclick="cancelBizEdit()"></button>
+    <span class="biz-msg" id="bizMsg"></span>
+  </div>
   <div class="title" data-i18n="page_title">Sabit Giderler</div>
 
   <!-- Ay navigasyonu -->
@@ -233,7 +252,55 @@ function showGreeting() {
   const hour = new Date().getHours();
   const selam = hour < 12 ? t('greet_morning') : (hour < 18 ? t('greet_day') : t('greet_evening'));
   el.textContent = bizName ? (selam + ", " + bizName + " 👋") : (selam + " 👋");
+  if (typeof bizLabels === 'function') bizLabels();
 }
+
+// ====== İŞLETME ADINI DÜZENLE ======
+const BIZ_T = {
+  tr:{ edit:"İşletme adını düzenle", save:"Kaydet", cancel:"İptal", ph:"Örn: Cafe Alper", empty:"İşletme adı boş olamaz", saving:"Kaydediliyor…", err:"Kaydedilemedi: " },
+  en:{ edit:"Edit business name", save:"Save", cancel:"Cancel", ph:"e.g. Cafe Alper", empty:"Business name can't be empty", saving:"Saving…", err:"Couldn't save: " }
+};
+function bizT(k){ return (BIZ_T[lang] || BIZ_T.tr)[k]; }
+function bizLabels(){
+  const b = document.getElementById('bizEditBtn'); if (!b) return;
+  b.title = bizT('edit'); b.setAttribute('aria-label', bizT('edit'));
+  document.getElementById('bizSaveBtn').textContent = bizT('save');
+  document.getElementById('bizCancelBtn').textContent = bizT('cancel');
+  document.getElementById('bizNameInput').placeholder = bizT('ph');
+}
+function startBizEdit(){
+  bizLabels();
+  const md = (currentUser && currentUser.user_metadata) || {};
+  const inp = document.getElementById('bizNameInput');
+  inp.value = md.business_name || '';
+  document.getElementById('bizMsg').textContent = '';
+  document.getElementById('greetRow').style.display = 'none';
+  document.getElementById('bizEditForm').style.display = 'flex';
+  inp.focus(); inp.select();
+}
+function cancelBizEdit(){
+  document.getElementById('bizEditForm').style.display = 'none';
+  document.getElementById('greetRow').style.display = 'flex';
+}
+async function saveBizName(){
+  const name = document.getElementById('bizNameInput').value.trim().replace(/\s+/g, ' ');
+  const msg = document.getElementById('bizMsg'), btn = document.getElementById('bizSaveBtn');
+  if (!name) { msg.textContent = bizT('empty'); msg.style.color = '#DC2626'; return; }
+  btn.disabled = true; msg.textContent = bizT('saving'); msg.style.color = '#64748B';
+  const { data, error } = await sb.auth.updateUser({ data: { business_name: name } });
+  btn.disabled = false;
+  if (error) { msg.textContent = bizT('err') + error.message; msg.style.color = '#DC2626'; return; }
+  if (data && data.user) currentUser = data.user;
+  else if (currentUser) currentUser.user_metadata = Object.assign({}, currentUser.user_metadata, { business_name: name });
+  showGreeting();
+  cancelBizEdit();
+}
+document.addEventListener('keydown', e => {
+  const form = document.getElementById('bizEditForm');
+  if (!form || form.style.display !== 'flex') return;
+  if (e.key === 'Enter' && e.target && e.target.id === 'bizNameInput') { e.preventDefault(); e.stopPropagation(); saveBizName(); }
+  if (e.key === 'Escape') cancelBizEdit();
+}, true);
 async function requireUser() {
   if (currentUser) return currentUser;
   const { data } = await sb.auth.getSession();
