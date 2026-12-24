@@ -46,82 +46,40 @@ h1,h2,h3,.display{font-family:'Sora',sans-serif;}
 .btn-lg{padding:14px 28px;font-size:15px;border-radius:12px;}
 .hero-note{margin-top:18px;font-size:13px;color:#7E92AD;}
 
-/* Hero visual: mini P&L card */
-.hero-card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,0.35);color:var(--ink);}
-.hc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
-.hc-title{font-family:'Sora';font-weight:700;font-size:14px;}
-.hc-tag{font-size:11px;font-weight:700;color:var(--green);background:#D1FAE5;padding:3px 10px;border-radius:20px;}
-.hc-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;}
-.hc-row:last-child{border:none;}
-.hc-row .lbl{color:var(--muted);}
-.hc-row .val{font-weight:700;}
-.hc-row .val.pos{color:var(--green);}
-.hc-bar{height:8px;border-radius:6px;background:var(--soft);margin-top:4px;overflow:hidden;}
-.hc-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-light));border-radius:6px;}
-.hc-alarm{margin-top:16px;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px 12px;font-size:12px;color:#B91C1C;display:flex;gap:8px;align-items:flex-start;}
-
-/* SECTION SHELL */
-.section{max-width:1140px;margin:0 auto;padding:80px 24px;}
-.sec-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;}
-.sec-title{font-size:34px;font-weight:800;letter-spacing:-1px;margin-bottom:16px;line-height:1.15;}
-.sec-sub{font-size:16px;color:var(--muted);max-width:580px;}
-
-/* PROBLEM strip */
-.problem{background:var(--soft);}
-.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
-.problem-list{list-style:none;margin-top:8px;}
-.problem-list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);display:flex;gap:12px;align-items:flex-start;}
-.problem-list li:last-child{border:none;}
-.x-mark{color:#DC2626;font-weight:700;flex-shrink:0;}
-.check{color:var(--green);font-weight:700;flex-shrink:0;}
-
-/* MODULES */
-.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px;}
-.mod{border:1px solid var(--line);border-radius:16px;padding:28px;transition:border-color .2s,transform .2s;background:#fff;}
-.mod:hover{border-color:var(--blue);transform:translateY(-3px);}
-.mod-num{font-family:'Sora';font-size:13px;font-weight:700;color:var(--blue);margin-bottom:14px;}
-.mod h3{font-size:19px;font-weight:700;margin-bottom:8px;}
-.mod p{font-size:14px;color:var(--muted);}
-
-/* PRICING */
-.pricing{background:var(--navy);color:#fff;}
-.pricing .sec-eyebrow{color:var(--mint);}
-.pricing .sec-sub{color:#9FB2CC;}
-.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px;max-width:760px;margin-left:auto;margin-right:auto;}
-.plan{background:var(--navy-2);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:32px 26px;position:relative;}
-.plan.featured{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue), 0 20px 50px rgba(37,99,235,0.25);}
-.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:0.3px;}
-.plan-name{font-family:'Sora';font-size:16px;font-weight:700;margin-bottom:6px;}
-.plan-desc{font-size:13px;color:#9FB2CC;margin-bottom:20px;min-height:34px;}
-.plan-price{font-family:'Sora';font-size:40px;font-weight:800;letter-spacing:-1px;}
-.plan-price .per{font-size:14px;font-weight:500;color:#9FB2CC;}
-.plan-year{font-size:12.5px;color:var(--mint);margin-top:6px;margin-bottom:22px;}
-.plan-features{list-style:none;margin-bottom:26px;}
-.plan-features li{font-size:13.5px;padding:8px 0;color:#C7D5E8;display:flex;gap:10px;align-items:flex-start;}
-.plan-features li .tick{color:var(--mint);flex-shrink:0;font-weight:700;}
-.plan .btn{display:block;text-align:center;width:100%;}
-.btn-plan{background:rgba(255,255,255,0.1);color:#fff;padding:13px;}
-.btn-plan:hover{background:rgba(255,255,255,0.18);}
-.btn-plan-featured{background:var(--blue);color:#fff;padding:13px;}
-.btn-plan-featured:hover{background:#1d4ed8;}
-.toggle-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;font-size:14px;color:#9FB2CC;}
-.toggle{position:relative;width:48px;height:26px;background:rgba(255,255,255,0.2);border-radius:20px;cursor:pointer;transition:background .2s;}
-.toggle.on{background:var(--blue);}
-.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;}
-.toggle.on::after{transform:translateX(22px);}
-.toggle-label.active{color:#fff;font-weight:600;}
-
-/* FINAL CTA */
-.final{text-align:center;}
-.final h2{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:18px;}
-.final p{font-size:17px;color:var(--muted);margin-bottom:30px;}
-
-/* FOOTER */
-footer{border-top:1px solid var(--line);background:var(--soft);}
-.foot-inner{max-width:1140px;margin:0 auto;padding:40px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
-.foot-brand{font-family:'Sora';font-weight:800;color:var(--navy);font-size:18px;}
-.foot-brand span{color:var(--blue);}
-.foot-links{display:flex;gap:24px;}
+/* Hero visual: layered dish-profitability screen */
+.hv{position:relative;padding:46px 0 64px;}
+.hero-card{background:#fff;border-radius:18px;padding:22px 22px 14px;box-shadow:0 40px 80px rgba(0,0,0,0.45);color:var(--ink);position:relative;z-index:1;}
+.hc-head{display:flex;align-items:baseline;gap:8px;margin-bottom:14px;}
+.hc-title{font-family:'Sora';font-weight:700;font-size:15px;}
+.hc-month{font-size:12px;color:var(--muted);font-weight:500;}
+.hc-month::before{content:"· ";}
+.hc-cols{display:grid;grid-template-columns:1.55fr 1.15fr 0.85fr;gap:12px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#94A3B8;font-weight:600;padding:0 0 8px;border-bottom:1px solid var(--line);}
+.hc-cols span:last-child{text-align:right;white-space:nowrap;}
+.hc-dish{display:grid;grid-template-columns:1.55fr 1.15fr 0.85fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+.hc-dish:last-child{border:none;}
+.hc-dish .nm{font-weight:600;}
+.hc-dish .mg{display:flex;align-items:center;gap:8px;}
+.hc-dish .trk{flex:1;height:8px;border-radius:6px;background:var(--soft);overflow:hidden;}
+.hc-dish .trk i{display:block;height:100%;border-radius:6px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+.hc-dish .pct{font-weight:700;font-size:12.5px;min-width:36px;text-align:right;}
+.hc-dish .pr{text-align:right;font-weight:700;}
+.hc-dish.g i{background:#10B981;} .hc-dish.g .pct{color:var(--green);}
+.hc-dish.y i{background:#F59E0B;} .hc-dish.y .pct{color:#B45309;}
+.hc-dish.r{background:#FEF2F2;margin:0 -22px;padding-left:22px;padding-right:22px;}
+.hc-dish.r i{background:#EF4444;} .hc-dish.r .pct,.hc-dish.r .pr{color:#DC2626;}
+.hv-float{position:absolute;z-index:2;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,0.35);}
+.hv-net{top:0;right:-14px;padding:12px 16px;animation:hvbob 5s ease-in-out infinite;}
+.hv-net .k{font-size:11px;color:var(--muted);font-weight:600;}
+.hv-net .v{font-family:'Sora';font-size:22px;font-weight:800;color:var(--green);line-height:1.15;}
+.hv-net .v small{font-size:12px;font-weight:700;margin-left:6px;background:#D1FAE5;padding:2px 8px;border-radius:20px;vertical-align:3px;}
+.hv-tip{bottom:0;left:-22px;right:40px;padding:14px 16px;display:flex;gap:12px;align-items:center;border-left:4px solid var(--blue);animation:hvbob 5s ease-in-out -2.5s infinite;}
+.hv-tip .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#DBEAFE;display:grid;place-items:center;font-size:17px;}
+.hv-tip .tx{font-size:13px;line-height:1.4;color:#334155;}
+.hv-tip .tx strong{color:var(--ink);}
+.hv-tip .gain{flex:none;font-family:'Sora';font-weight:800;color:var(--green);font-size:17px;white-space:nowrap;}
+@keyframes hvbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:860px){.hv{padding-bottom:0}.hv-net{right:0}.hv-tip{position:relative;left:auto;right:auto;bottom:auto;margin-top:-8px}}
+@media(prefers-reduced-motion:reduce){.hv-net,.hv-tip{animation:none}.hc-dish .trk i{transition:none}}
 .foot-links a{color:var(--muted);text-decoration:none;font-size:13.5px;}
 .foot-links a:hover{color:var(--ink);}
 .foot-copy{width:100%;font-size:12.5px;color:#94A3B8;border-top:1px solid var(--line);padding-top:20px;margin-top:4px;}
@@ -172,17 +130,28 @@ footer{border-top:1px solid var(--line);background:var(--soft);}
       <div class="hero-note" data-i18n="hero_note">Kredi kartı gerekmez · Türkçe destek</div>
     </div>
 
-    <!-- Mini P&L kart -->
-    <div class="hero-card">
-      <div class="hc-head">
-        <span class="hc-title" data-i18n="card_title">Bu ay — Kârlılık</span>
-        <span class="hc-tag" data-i18n="card_tag">▲ %18 net marj</span>
+    <!-- Hero görseli: ürün kârlılığı ekranı -->
+    <div class="hv">
+      <div class="hv-float hv-net">
+        <div class="k" data-i18n="card_net">Net kâr · bu ay</div>
+        <div class="v">+€4.400<small data-i18n="card_tag">%18</small></div>
       </div>
-      <div class="hc-row"><span class="lbl" data-i18n="card_revenue">Bu ay geliri</span><span class="val">€24.500</span></div>
-      <div class="hc-row"><span class="lbl" data-i18n="card_cost">Toplam gider</span><span class="val">€20.100</span></div>
-      <div class="hc-row"><span class="lbl" data-i18n="card_net">Net sonuç</span><span class="val pos">+€4.400</span></div>
-      <div class="hc-bar"><span style="width:72%"></span></div>
-      <div class="hc-alarm">🔴 <div data-i18n="card_alarm" data-i18n-html><strong>"Mercimek çorbası" zarar ettiriyor.</strong> Önerilen fiyat: €5,90 (şu an €4,50).</div></div>
+      <div class="hero-card">
+        <div class="hc-head">
+          <span class="hc-title" data-i18n="card_title">Ürün kârlılığı</span>
+          <span class="hc-month" data-i18n="card_month">Aralık</span>
+        </div>
+        <div class="hc-cols"><span data-i18n="card_c1">Ürün</span><span data-i18n="card_c2">Marj</span><span data-i18n="card_c3">Aylık kâr</span></div>
+        <div class="hc-dish g"><span class="nm" data-i18n="card_d1">Klasik cheeseburger</span><span class="mg"><span class="trk"><i data-w="68"></i></span><span class="pct" data-pct="68"></span></span><span class="pr">+€2.140</span></div>
+        <div class="hc-dish g"><span class="nm" data-i18n="card_d2">Fettuccine Alfredo</span><span class="mg"><span class="trk"><i data-w="74"></i></span><span class="pct" data-pct="74"></span></span><span class="pr">+€1.380</span></div>
+        <div class="hc-dish y"><span class="nm" data-i18n="card_d3">Tavuklu Sezar salata</span><span class="mg"><span class="trk"><i data-w="41"></i></span><span class="pct" data-pct="41"></span></span><span class="pr">+€620</span></div>
+        <div class="hc-dish r"><span class="nm" data-i18n="card_d4">Fesleğenli domates çorbası</span><span class="mg"><span class="trk"><i data-w="6"></i></span><span class="pct" data-pct="-6"></span></span><span class="pr">−€85</span></div>
+      </div>
+      <div class="hv-float hv-tip">
+        <div class="ic">💡</div>
+        <div class="tx" data-i18n="card_alarm" data-i18n-html><strong>Domates çorbası zarar ediyor.</strong> Fiyatı €4,50 → €5,90 yap.</div>
+        <div class="gain" data-i18n="card_gain">+€280/ay</div>
+      </div>
     </div>
   </div>
 </header>
@@ -321,8 +290,9 @@ const I18N = {
     hero_title:'Hangi ürün <span class="accent">kazandırıyor</span>, hangisi <span class="accent">kaybettiriyor</span>?',
     hero_lead:"MarginPulse her tabağın maliyetini, kârını ve marjını hesaplar. Sadece kayıt tutmaz — ne yapman gerektiğini söyler. Muhasebe yazılımı değil, kârlılık danışmanı.",
     hero_cta1:"Ücretsiz başla", hero_cta2:"Nasıl çalışır?", hero_note:"Kredi kartı gerekmez · Türkçe destek",
-    card_title:"Bu ay — Kârlılık", card_tag:"▲ %18 net marj", card_revenue:"Bu ay geliri", card_cost:"Toplam gider", card_net:"Net sonuç",
-    card_alarm:'<strong>"Mercimek çorbası" zarar ettiriyor.</strong> Önerilen fiyat: €5,90 (şu an €4,50).',
+    card_title:"Ürün kârlılığı", card_month:"Aralık", card_tag:"▲ %18", card_net:"Net kâr · bu ay",
+    card_c1:"Ürün", card_c2:"Marj", card_c3:"Aylık kâr", card_d1:"Klasik cheeseburger", card_d2:"Fettuccine Alfredo", card_d3:"Tavuklu Sezar salata", card_d4:"Fesleğenli domates çorbası",
+    card_alarm:'<strong>Domates çorbası zarar ediyor.</strong> Fiyatı €4,50 → €5,90 yap.', card_gain:"+€280/ay",
     problem_eyebrow:"Sorun", problem_title:"Cironuz iyi ama kasada para yok mu?",
     problem_sub:"Çoğu restoran ne kazandığını ay sonunda, muhasebeciden öğrenir. O zaman da çok geçtir. Sorun ciro değil — hangi ürünün ne kadar kâr bıraktığını bilmemektir.",
     problem_1:"Klasik muhasebe yazılımı sadece geçmişi kaydeder", problem_2:"Hangi tabağın zarar ettirdiğini fark etmezsin",
@@ -352,8 +322,9 @@ const I18N = {
     hero_title:'Which dish <span class="accent">makes money</span>, and which <span class="accent">loses it</span>?',
     hero_lead:"MarginPulse calculates the cost, profit and margin of every dish. It doesn't just keep records — it tells you what to do. Not accounting software, but a profitability advisor.",
     hero_cta1:"Start free", hero_cta2:"How it works?", hero_note:"No credit card required · Support in English & Turkish",
-    card_title:"This month — Profitability", card_tag:"▲ 18% net margin", card_revenue:"This month's revenue", card_cost:"Total expenses", card_net:"Net result",
-    card_alarm:'<strong>"Tomato soup" is losing money.</strong> Suggested price: €5.90 (currently €4.50).',
+    card_title:"Dish profitability", card_month:"December", card_tag:"▲ 18%", card_net:"Net profit · this month",
+    card_c1:"Dish", card_c2:"Margin", card_c3:"Monthly profit", card_d1:"Classic cheeseburger", card_d2:"Fettuccine Alfredo", card_d3:"Chicken Caesar salad", card_d4:"Tomato basil soup",
+    card_alarm:'<strong>Tomato basil soup is losing money.</strong> Raise it from €4.50 to €5.90.', card_gain:"+€280/mo",
     problem_eyebrow:"The problem", problem_title:"Good revenue but no money in the till?",
     problem_sub:"Most restaurants find out what they earned at month-end, from their accountant. By then it's too late. The problem isn't revenue — it's not knowing which dish leaves how much profit.",
     problem_1:"Classic accounting software only records the past", problem_2:"You don't notice which dish is losing money",
@@ -399,7 +370,16 @@ function applyLang() {
     el.dataset.ytext = (lang === 'tr') ? el.dataset.ytextTr : el.dataset.ytextEn;
   });
   refreshYearText();
+  document.querySelectorAll('.hc-dish .pct').forEach(el => {
+    const v = +el.dataset.pct, a = Math.abs(v), sg = v < 0 ? '−' : '';
+    el.textContent = (lang === 'tr') ? sg + '%' + a : sg + a + '%';
+  });
+  // Turkish/English thousands separator for euro amounts is the same here (€2.140 → €2,140 in EN)
+  document.querySelectorAll('.hv .pr, .hv-net .v').forEach(el => {
+    el.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent = (lang === 'tr') ? n.textContent.replace(/(\d),(\d{3})/g,'$1.$2') : n.textContent.replace(/(\d)\.(\d{3})/g,'$1,$2'); });
+  });
 }
+setTimeout(() => document.querySelectorAll('.hc-dish .trk i').forEach(i => i.style.width = i.dataset.w + '%'), 250);
 
 function toggleLang() {
   lang = (lang === 'tr') ? 'en' : 'tr';
